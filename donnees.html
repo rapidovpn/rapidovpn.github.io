@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RapidoVPN - Ou vont mes donnees ?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+      background: #ff0000;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .marquee-wrap {
+      background: #000;
+      color: #00ff00;
+      padding: 6px;
+      font-family: monospace;
+      font-weight: 700;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-block;
+      animation: scroll-left 12s linear infinite;
+    }
+    @keyframes scroll-left {
+      from { transform: translateX(100vw); }
+      to { transform: translateX(-100%); }
+    }
+
+    nav {
+      background: #000080;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      border-bottom: 5px solid #ffff00;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #ffff00;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 15px;
+      border: 3px solid #ffff00;
+      padding: 4px 12px;
+    }
+    nav a:hover { background: #ffff00; color: #000; }
+    nav a.active { background: #ffff00; color: #000080; }
+
+    .header {
+      background: #0000ff;
+      padding: 16px 10px 12px;
+      text-align: center;
+      border-top: 8px solid #ff0000;
+      border-bottom: 8px solid #ff0000;
+    }
+    .header img {
+      max-width: 340px;
+      width: 80%;
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .header h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ffff00;
+      font-size: 28px;
+      text-shadow: 3px 3px #ff0000;
+    }
+
+    .content-box {
+      background: #fff;
+      border: 6px solid #0000ff;
+      margin: 15px;
+      padding: 25px;
+      position: relative;
+    }
+    .content-box::before {
+      content: "TRES IMPORTANT";
+      position: absolute;
+      top: -18px;
+      left: 20px;
+      background: #ff0000;
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 10px;
+      font-size: 14px;
+      border: 3px solid #000;
+    }
+    .content-box h2 {
+      font-family: 'Pacifico', cursive;
+      color: #ff0000;
+      font-size: 24px;
+      text-align: center;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px #ffff00;
+    }
+
+    .privacy-text {
+      font-size: 18px;
+      line-height: 2;
+      text-align: center;
+      font-weight: 700;
+    }
+    .privacy-text .big {
+      font-size: 26px;
+      color: #ff0000;
+      font-family: 'Pacifico', cursive;
+      display: block;
+      margin: 12px 0;
+      text-shadow: 2px 2px #000;
+      animation: shake 0.3s infinite;
+    }
+    @keyframes shake {
+      0%   { transform: rotate(-1deg); }
+      50%  { transform: rotate(1deg); }
+      100% { transform: rotate(-1deg); }
+    }
+    .privacy-text .whisper {
+      font-size: 11px;
+      color: #aaa;
+      display: block;
+      margin-top: 20px;
+      font-weight: 400;
+      font-style: italic;
+      text-align: right;
+    }
+
+    .shield-box {
+      background: #00cc00;
+      border: 6px solid #000;
+      margin: 15px;
+      padding: 20px;
+      text-align: center;
+      color: #fff;
+    }
+    .shield-box h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 22px;
+      text-shadow: 2px 2px #000;
+      margin-bottom: 10px;
+    }
+    .shield-box p {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .faq-box {
+      background: #ffff00;
+      border: 6px solid #ff0000;
+      margin: 15px;
+      padding: 20px;
+    }
+    .faq-box h2 {
+      font-family: 'Pacifico', cursive;
+      color: #ff0000;
+      font-size: 20px;
+      text-align: center;
+      margin-bottom: 15px;
+      text-shadow: 1px 1px #000;
+    }
+    .faq-item { margin-bottom: 14px; }
+    .faq-q { font-weight: 700; font-size: 14px; color: #000080; }
+    .faq-a { font-size: 13px; margin-top: 3px; }
+
+    footer {
+      background: #000080;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 12px;
+      border-top: 5px solid #ff0000;
+      margin-top: 20px;
+    }
+    footer a { color: #ffff00; }
+    footer .small { font-size: 10px; color: #aaa; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <div class="marquee-wrap">
+    <span class="marquee-inner">VOS DONNEES SONT EN SECURITE &nbsp;&nbsp;&nbsp; ON VOUS PROMET &nbsp;&nbsp;&nbsp; ENFIN PRESQUE &nbsp;&nbsp;&nbsp; EN FAIT NON &nbsp;&nbsp;&nbsp; MAIS C'EST PAS GRAVE &nbsp;&nbsp;&nbsp; VOS DONNEES SONT EN SECURITE</span>
+  </div>
+
+  <div class="header">
+    <img src="rapidovpn.webp" alt="RapidoVPN">
+    <h1>Ou vont mes donnees ?</h1>
+  </div>
+
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="offres.html">Nos Offres</a>
+    <a href="donnees.html" class="active">Ou vont mes donnees ?</a>
+  </nav>
+
+  <div class="content-box">
+    <h2>Notre politique de confidentialite</h2>
+    <div class="privacy-text">
+      RapidoVPN c'est un service qui est
+      <span class="big">ULTRA ANONYME !</span>
+      C'est l'anonymat complet !
+      <span class="big">L'ANONYMAT TOTALE !</span>
+      N'ayez jamais peur que vos donnees fuites car vous serez
+      <span class="big">INVISIBLE</span>
+
+      on les recupere quand meme eheh ^^
+
+      <span class="whisper">* les donnees recuperees incluent mais ne se limitent pas a : votre nom, prenom, adresse, numero de telephone, historique de navigation, photos de vacances, recettes de cuisine, conversations privees, donnees bancaires, groupe sanguin, pointure, et la couleur de votre brosse a dents.</span>
+    </div>
+  </div>
+
+  <div class="shield-box">
+    <h2>Notre engagement securite</h2>
+    <p>Vos donnees sont stockees sur nos serveurs ultra-securises.</p>
+    <p>Ces serveurs sont situes dans un endroit tres secret.</p>
+    <p>(C'est le garage de notre stagiaire a Roubaix.)</p>
+    <p>Il a mis un cadenas. Un gros.</p>
+  </div>
+
+  <div class="faq-box">
+    <h2>Questions Frequentes</h2>
+    <div class="faq-item">
+      <div class="faq-q">Est-ce que vous vendez mes donnees ?</div>
+      <div class="faq-a">Absolument pas. Nous les donnons gratuitement, ce n'est pas pareil.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Qui peut voir mes donnees ?</div>
+      <div class="faq-a">Personne. Sauf nous. Et nos partenaires. Et leurs partenaires. Et le petit cousin Dylan.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Mes donnees sont-elles chiffrees ?</div>
+      <div class="faq-a">Oui avec notre technologie brevetee CRYPTAGE 9999-BITES. Nous ne savons pas ce que ca veut dire mais ca fait professionnel.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Puis-je demander la suppression de mes donnees ?</div>
+      <div class="faq-a">Oui. Envoyez un fax au +33 0 000 000 000 entre 3h et 3h02 du matin un dimanche de annee bissextile.</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2024 RapidoVPN SARL — Tous droits reserves et meme ceux qu'on n'a pas</p>
+    <p style="margin-top:5px;">
+      <a href="#">Conditions</a> | <a href="donnees.html">Confidentialite (lol)</a> | <a href="#">Contact (boite aux lettres abandonnee)</a>
+    </p>
+    <p class="small">Siege social : 4 rue du Grenier, 75000 Paris (derriere le bac a sable)</p>
+    <p class="small">*Aucun animal n'a ete blesse lors de la creation de ce VPN. En revanche, notre stagiaire s'en remet encore.</p>
+  </footer>
+
+</body>
+</html>

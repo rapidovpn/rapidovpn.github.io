@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RapidoVPN - Le VPN le plus puissant de l'Internet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+      background: #ff0000;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .marquee-wrap {
+      background: #000;
+      color: #00ff00;
+      padding: 6px;
+      font-family: monospace;
+      font-weight: 700;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-block;
+      animation: scroll-left 12s linear infinite;
+    }
+    @keyframes scroll-left {
+      from { transform: translateX(100vw); }
+      to { transform: translateX(-100%); }
+    }
+
+    nav {
+      background: #000080;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      border-bottom: 5px solid #ffff00;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #ffff00;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 15px;
+      border: 3px solid #ffff00;
+      padding: 4px 12px;
+    }
+    nav a:hover { background: #ffff00; color: #000; }
+    nav a.active { background: #ffff00; color: #000080; }
+
+    .header {
+      background: #0000ff;
+      padding: 16px 10px 12px;
+      text-align: center;
+      border-top: 8px solid #ff0000;
+      border-bottom: 8px solid #ff0000;
+    }
+    .header img {
+      max-width: 340px;
+      width: 80%;
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .header p {
+      color: #00ffff;
+      font-size: 20px;
+      font-weight: 700;
+      text-shadow: 2px 2px #000;
+      animation: shake 0.3s infinite;
+    }
+    .header p.sub {
+      color: #ffff00;
+      font-size: 13px;
+      animation: none;
+      margin-top: 4px;
+    }
+    @keyframes shake {
+      0%   { transform: rotate(-1deg); }
+      50%  { transform: rotate(1deg); }
+      100% { transform: rotate(-1deg); }
+    }
+
+    .promo-banner {
+      text-align: center;
+      padding: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      border: 4px dashed #00ff00;
+      margin: 12px;
+      animation: colorswap 1s infinite;
+    }
+    @keyframes colorswap {
+      0%   { background: #ff0000; color: #ffff00; }
+      33%  { background: #00ff00; color: #ff00ff; }
+      66%  { background: #0000ff; color: #ffff00; }
+      100% { background: #ff0000; color: #ffff00; }
+    }
+
+    .counter-box {
+      background: #000;
+      color: #00ff00;
+      font-family: monospace;
+      text-align: center;
+      padding: 10px;
+      margin: 15px;
+      font-size: 17px;
+      border: 3px solid #00ff00;
+    }
+
+    .main-box {
+      background: #fff;
+      border: 6px solid #0000ff;
+      margin: 15px;
+      padding: 20px;
+      position: relative;
+    }
+    .main-box::before {
+      content: "NOUVEAU";
+      position: absolute;
+      top: -18px;
+      left: 20px;
+      background: #ff0000;
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 10px;
+      font-size: 14px;
+      border: 3px solid #000;
+    }
+    .main-box h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 22px;
+      color: #ff0000;
+      text-align: center;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px #ffff00;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .feature-card {
+      border: 4px solid #ff00ff;
+      padding: 12px;
+      text-align: center;
+      background: #ffff00;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .feature-card small { font-weight: 400; display: block; margin-top: 4px; }
+    .feature-card:nth-child(2) { background: #00ffff; border-color: #ff0000; }
+    .feature-card:nth-child(3) { background: #ff99cc; border-color: #00ff00; }
+    .feature-card:nth-child(4) { background: #99ff99; border-color: #0000ff; }
+
+    .badges { text-align: center; margin: 10px 0; }
+    .badge {
+      display: inline-block;
+      background: #ff0000;
+      color: #fff;
+      border: 2px solid #000;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      margin: 2px;
+      transform: rotate(-2deg);
+    }
+
+    .cta-btn {
+      display: block;
+      background: #ff0000;
+      color: #ffff00;
+      border: 5px solid #000;
+      padding: 18px;
+      font-size: 24px;
+      font-weight: 700;
+      font-family: 'Comic Neue', cursive;
+      cursor: pointer;
+      margin: 15px;
+      text-align: center;
+      text-shadow: 2px 2px #000;
+      animation: pulse-btn 0.8s ease-in-out infinite;
+      width: calc(100% - 30px);
+      text-decoration: none;
+    }
+    @keyframes pulse-btn {
+      0%, 100% { transform: scale(1); background: #ff0000; }
+      50%       { transform: scale(1.02); background: #ff6600; }
+    }
+
+    .testimonials {
+      background: #00cc00;
+      margin: 15px;
+      padding: 15px;
+      border: 6px solid #ff00ff;
+    }
+    .testimonials h2 {
+      font-family: 'Pacifico', cursive;
+      color: #fff;
+      text-align: center;
+      font-size: 24px;
+      text-shadow: 2px 2px #000;
+      margin-bottom: 12px;
+    }
+    .testi {
+      background: #fff;
+      border: 3px solid #000;
+      padding: 10px;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+    .testi-author {
+      font-weight: 700;
+      color: #ff0000;
+      font-size: 12px;
+      margin-top: 5px;
+    }
+
+    .warning-strip {
+      background: #ffff00;
+      border: 4px solid #ff0000;
+      margin: 15px;
+      padding: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    footer {
+      background: #000080;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 12px;
+      border-top: 5px solid #ff0000;
+      margin-top: 20px;
+    }
+    footer a { color: #ffff00; }
+    footer .small { font-size: 10px; color: #aaa; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <div class="marquee-wrap">
+    <span class="marquee-inner">SUPER PROMO &nbsp;&nbsp;&nbsp; VPN ULTRA SECURISE !!! &nbsp;&nbsp;&nbsp; 100% ANONYME GARANTI !!! &nbsp;&nbsp;&nbsp; VOTRE VOISIN NE VOUS VERRA PLUS JAMAIS !!! &nbsp;&nbsp;&nbsp; PRIX CASSES !!!</span>
+  </div>
+
+  <div class="header">
+    <img src="rapidovpn.webp" alt="RapidoVPN">
+    <p>LE VPN LE PLUS PUISSANT DE L'INTERNET</p>
+    <p class="sub">Version 2.0 TURBO EDITION SPECIALE LIMITEE</p>
+  </div>
+
+  <nav>
+    <a href="index.html" class="active">Accueil</a>
+    <a href="offres.html">Nos Offres</a>
+    <a href="donnees.html">Ou vont mes donnees ?</a>
+  </nav>
+
+  <div class="promo-banner">OFFRE LIMITEE : -10000000% AUJOURD'HUI SEULEMENT !!!</div>
+
+  <div class="counter-box">
+    <span id="userCount">8 765 154 571 247 839</span> utilisateurs ont fait CONFIANCE
+  </div>
+
+  <div class="main-box">
+    <h2>Pourquoi choisir RapidoVPN ?</h2>
+    <div class="features-grid">
+      <div class="feature-card">VITESSE INFINIE<small>Plus rapide que la sortie d'Half Life 3 !!</small></div>
+      <div class="feature-card">ANONYMAT TOTAL<small>On va quand meme prendre vos donnees faut pas deconner</small></div>
+      <div class="feature-card">6767 PAYS<small>Incluant l'option BACKROOMS !!!!</small></div>
+      <div class="feature-card">CRYPTAGE 9999-BITES<small>Invente par nos ingenieurs</small></div>
+    </div>
+    <div class="badges">
+      <span class="badge">Certifie par mon petit cousin Dylan</span>
+      <span class="badge">Prix du meilleur VPN -874</span>
+      <span class="badge">Vu sur Tele-Caca</span>
+    </div>
+  </div>
+
+  <a href="offres.html" class="cta-btn">VOIR NOS OFFRES !!! CLIQUEZ ICI !!!</a>
+
+  <div class="testimonials">
+    <h2>Ils nous font confiance</h2>
+    <div class="testi">
+      "Depuis que j'utilise RapidoVPN, j'utilise RapidoVPN."
+      <div class="testi-author">5/5 etoiles — Raie-Mananta, Backrooms</div>
+    </div>
+    <div class="testi">
+      "Le VPN est tellement securise que mon ordinateur veut plus s'allumer."
+      <div class="testi-author">5/5 etoiles — Jean-MichMich, Cacaland</div>
+    </div>
+    <div class="testi">
+      "Décue... j'ai pas recu la salive de la mascotte RapidoMan..."
+      <div class="testi-author">0/5 etoiles — Yuri, Yuriland</div>
+    </div>
+    <div class="testi">
+      "Je trouvais RapidoVPN un peu lent mais ils ont envoyé les goodies en 5 minutes ouvrées"
+      <div class="testi-author">5/5 etoiles — Fexounet, RER A</div>
+    </div>
+    <div class="testi">
+      "Je collectionne les virus depuis que j'ai RapidoVPN"
+      <div class="testi-author">6/7 etoiles — Rei, Envoyé depuis mon Iphone 67</div>
+    </div>
+    <div class="testi">
+      "Je me suis perdu dans les Backrooms... Mais mon RapidoVPN est toujours actif, peut-être qu'ils me retrouveront..."
+      <div class="testi-author">5/5 etoiles — Jean Rajoutunecouche, Les Backrooms</div>
+    </div>
+    <div class="testi">
+      "RapidoVPN c'est bien mais avez vous entendu parler de RAID SHADOW LEGEN-"
+      <div class="testi-author">5/5 etoiles — Siphano, GROS LEAK SWITCH 2</div>
+    </div>
+    <div class="testi">
+      "RapidauVPN C tro B1"
+      <div class="testi-author">5/5 etoiles — Jean Kul-lortograf, la rue</div>
+    </div>
+    <div class="testi">
+      "Grâce à RapidoVPN, personne ne sait que mon mot de passe c'est JESUISUNIMBECILE69 !"
+      <div class="testi-author">5/5 etoiles — Lonza.clx, chez Dylan</div>
+    </div>
+  </div>
+
+  <div class="warning-strip">
+    ATTENTION : RapidoVPN n'est pas responsable de : la perte de donnees, l'arrestation par Interpol, les deceptions amoureuses, les pannes d'electricite, ou les retards de train. Remboursement possible sous 30 ans.
+  </div>
+
+  <footer>
+    <p>© 2024 RapidoVPN SARL — Tous droits reserves et meme ceux qu'on n'a pas</p>
+    <p style="margin-top:5px;">
+      <a href="#">Conditions</a> | <a href="donnees.html">Confidentialite (lol)</a> | <a href="#">Contact (boite aux lettres abandonnee)</a>
+    </p>
+    <p class="small">Siege social : 4 rue du Grenier, 75000 Paris (derriere le bac a sable)</p>
+    <p class="small">*Aucun animal n'a ete blesse lors de la creation de ce VPN. En revanche, notre stagiaire s'en remet encore.</p>
+  </footer>
+
+  <script>
+    const el = document.getElementById('userCount');
+    setInterval(() => {
+      const n = parseInt(el.textContent.replace(/\s/g, ''));
+      const delta = Math.floor(Math.random() * 40) - 10;
+      const newN = Math.max(1000000, n + delta);
+      el.textContent = newN.toLocaleString('fr-FR');
+    }, 800);
+  </script>
+
+</body>
+</html>

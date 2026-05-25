@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RapidoVPN - Nos Offres</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+      background: #ff0000;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .marquee-wrap {
+      background: #000;
+      color: #00ff00;
+      padding: 6px;
+      font-family: monospace;
+      font-weight: 700;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee-inner {
+      display: inline-block;
+      animation: scroll-left 12s linear infinite;
+    }
+    @keyframes scroll-left {
+      from { transform: translateX(100vw); }
+      to { transform: translateX(-100%); }
+    }
+
+    nav {
+      background: #000080;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px;
+      border-bottom: 5px solid #ffff00;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #ffff00;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 15px;
+      border: 3px solid #ffff00;
+      padding: 4px 12px;
+    }
+    nav a:hover { background: #ffff00; color: #000; }
+    nav a.active { background: #ffff00; color: #000080; }
+
+    .header {
+      background: #0000ff;
+      padding: 16px 10px 12px;
+      text-align: center;
+      border-top: 8px solid #ff0000;
+      border-bottom: 8px solid #ff0000;
+    }
+    .header img {
+      max-width: 340px;
+      width: 80%;
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .header h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ffff00;
+      font-size: 32px;
+      text-shadow: 3px 3px #ff0000;
+    }
+
+    .pricing-section {
+      background: #ff0000;
+      margin: 15px;
+      padding: 20px;
+      border: 8px double #ffff00;
+      text-align: center;
+      color: #fff;
+    }
+    .pricing-title {
+      font-size: 28px;
+      font-weight: 700;
+      text-shadow: 3px 3px #000;
+      margin-bottom: 15px;
+      font-family: 'Pacifico', cursive;
+    }
+    .plan {
+      background: #fff;
+      color: #000;
+      padding: 20px 15px;
+      border: 5px solid #ff0000;
+      font-weight: 700;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    .plan-name {
+      font-size: 20px;
+      text-transform: uppercase;
+      border-bottom: 3px solid #000;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .plan-price {
+      font-size: 28px;
+      color: #ff0000;
+      font-family: 'Pacifico', cursive;
+      word-break: break-all;
+    }
+    .plan-price small { font-size: 13px; color: #555; font-family: 'Comic Neue', cursive; }
+    .plan-tag { font-size: 12px; color: #ff0000; font-weight: 700; margin: 6px 0; }
+    .plan ul {
+      list-style: none;
+      font-size: 13px;
+      text-align: left;
+      margin-top: 10px;
+      line-height: 2.2;
+    }
+    .plan ul li::before { content: "- "; }
+    .pricing-note { font-size: 11px; margin-top: 12px; color: #ffcccc; }
+
+    .cta-btn {
+      display: block;
+      background: #ff0000;
+      color: #ffff00;
+      border: 5px solid #000;
+      padding: 18px;
+      font-size: 24px;
+      font-weight: 700;
+      font-family: 'Comic Neue', cursive;
+      cursor: pointer;
+      margin: 15px;
+      text-align: center;
+      text-shadow: 2px 2px #000;
+      animation: pulse-btn 0.8s ease-in-out infinite;
+      width: calc(100% - 30px);
+    }
+    @keyframes pulse-btn {
+      0%, 100% { transform: scale(1); background: #ff0000; }
+      50%       { transform: scale(1.02); background: #ff6600; }
+    }
+
+    .garantie-box {
+      background: #ffff00;
+      border: 6px solid #000;
+      margin: 15px;
+      padding: 15px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .garantie-box h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: 22px;
+      color: #ff0000;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px #000;
+    }
+    .garantie-box p { font-size: 13px; margin: 5px 0; }
+
+    footer {
+      background: #000080;
+      color: #fff;
+      text-align: center;
+      padding: 15px;
+      font-size: 12px;
+      border-top: 5px solid #ff0000;
+      margin-top: 20px;
+    }
+    footer a { color: #ffff00; }
+    footer .small { font-size: 10px; color: #aaa; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <div class="marquee-wrap">
+    <span class="marquee-inner">ACHETE MAINTENANT !!! &nbsp;&nbsp;&nbsp; OFFRE LIMITEE A 9999999999 EXEMPLAIRES !!! &nbsp;&nbsp;&nbsp; PAIEMENT EN 9999 FOIS SANS FRAIS*  &nbsp;&nbsp;&nbsp; *avec frais</span>
+  </div>
+
+  <div class="header">
+    <img src="rapidovpn.webp" alt="RapidoVPN">
+    <h1>Nos Offres</h1>
+  </div>
+
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="offres.html" class="active">Nos Offres</a>
+    <a href="donnees.html">Ou vont mes donnees ?</a>
+  </nav>
+
+  <div class="pricing-section">
+    <div class="pricing-title">NOTRE OFFRE UNIQUE ET EXCEPTIONNELLE</div>
+    <div class="plan">
+      <div class="plan-name">PRO ULTRA TURBO MEGA SUPREME</div>
+      <div class="plan-price">9 999 999 999,99 EUR<small>/mois</small></div>
+      <div class="plan-tag">LE SEUL ET UNIQUE PLAN !!! PRENEZ-LE !!!</div>
+      <ul>
+        <li>3 serveurs (on travaille dessus)</li>
+        <li>Vitesse PLUS RAPIDE que lent !!</li>
+        <li>On garde MOINS vos donnees</li>
+        <li>Un liquide lave-vitre offert</li>
+        <li>Un cookie fait par ma maman</li>
+        <li>Bouteille de Pipi du PDG (collector)</li>
+        <li>Autocollant holographique</li>
+        <li>Acces au serveur BACKROOMS</li>
+        <li>Photo dedicacee du petit cousin Dylan</li>
+      </ul>
+    </div>
+    <p class="pricing-note">*peut varier selon notre humeur et la position des astres</p>
+    <p class="pricing-note">**le cookie peut contenir des noix, des boulons, et de la mauvaise volonte</p>
+  </div>
+
+  <a href="paiement.html" class="cta-btn">ACHETER MAINTENANT !!! CLIQUEZ ICI !!!</a>
+
+  <div class="garantie-box">
+    <h2>Notre Garantie Satisfait ou Pas Rembourse</h2>
+    <p>Remboursement possible sous 30 ans apres soumission du formulaire en 47 exemplaires.</p>
+    <p>Envoyer par courrier recommande a notre siege social derriere le bac a sable.</p>
+    <p>La direction se reserve le droit de perdre votre dossier.</p>
+    <p style="margin-top:8px; font-size:11px; color:#555">*garantie non valable les jours en -ди, en cas de pleine lune, ou si vous avez un chat roux.</p>
+  </div>
+
+  <footer>
+    <p>© 2024 RapidoVPN SARL — Tous droits reserves et meme ceux qu'on n'a pas</p>
+    <p style="margin-top:5px;">
+      <a href="#">Conditions</a> | <a href="donnees.html">Confidentialite (lol)</a> | <a href="#">Contact (boite aux lettres abandonnee)</a>
+    </p>
+    <p class="small">Siege social : 4 rue du Grenier, 75000 Paris (derriere le bac a sable)</p>
+    <p class="small">*Aucun animal n'a ete blesse lors de la creation de ce VPN. En revanche, notre stagiaire s'en remet encore.</p>
+  </footer>
+
+</body>
+</html>

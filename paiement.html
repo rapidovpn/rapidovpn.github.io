@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RapidoVPN - Finalisez votre commande !!!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Comic Neue', 'Comic Sans MS', cursive; background: #ff0000; min-height: 100vh; padding-bottom: 40px; }
+    .marquee-wrap { background: #000; color: #00ff00; padding: 6px; font-family: monospace; font-weight: 700; overflow: hidden; white-space: nowrap; }
+    .marquee-inner { display: inline-block; animation: scroll-left 10s linear infinite; }
+    @keyframes scroll-left { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+    nav { background: #000080; display: flex; justify-content: center; gap: 6px; padding: 8px; border-bottom: 5px solid #ffff00; flex-wrap: wrap; }
+    nav a { color: #ffff00; font-weight: 700; text-decoration: none; font-size: 15px; border: 3px solid #ffff00; padding: 4px 12px; }
+    nav a:hover { background: #ffff00; color: #000; }
+    .header { background: #0000ff; padding: 16px 10px 12px; text-align: center; border-top: 8px solid #ff0000; border-bottom: 8px solid #ff0000; }
+    .header img { max-width: 300px; width: 75%; display: block; margin: 0 auto 10px; }
+    .header h1 { font-family: 'Pacifico', cursive; color: #ffff00; font-size: 26px; text-shadow: 3px 3px #ff0000; animation: shake 0.3s infinite; }
+    @keyframes shake { 0% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } 100% { transform: rotate(-1deg); } }
+    .countdown { background: #000; color: #ff0000; text-align: center; font-family: monospace; font-size: 22px; font-weight: 700; padding: 10px; border-bottom: 4px solid #ff0000; }
+    .form-box { background: #fff; border: 6px solid #0000ff; margin: 15px; padding: 20px; position: relative; }
+    .form-box::before { content: "REMPLISSEZ TOUT !!!"; position: absolute; top: -18px; left: 20px; background: #ff0000; color: #fff; font-weight: 700; padding: 2px 10px; font-size: 14px; border: 3px solid #000; }
+    .section-title { font-family: 'Pacifico', cursive; font-size: 18px; color: #ff0000; text-shadow: 1px 1px #ffff00; margin: 22px 0 10px; border-bottom: 3px dashed #ff0000; padding-bottom: 4px; }
+    .section-title:first-child { margin-top: 0; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 3px; color: #000080; }
+    .field label.checkbox-label { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: #000; cursor: pointer; font-weight: normal; }
+    .obligatoire { color: #ff0000; font-size: 11px; }
+    .field input, .field select, .field textarea { width: 100%; border: 3px solid #0000ff; padding: 8px; font-family: 'Comic Neue', cursive; font-size: 14px; background: #ffffee; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid #ff0000; background: #fff0f0; }
+    .field textarea { resize: vertical; min-height: 60px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .warning-field { background: #ffff00; border: 3px solid #ff0000; padding: 6px 8px; font-size: 11px; font-weight: 700; margin-top: 3px; }
+    .card-box { background: #ffe0e0; border: 4px solid #ff0000; padding: 15px; margin: 10px 0; }
+    .submit-btn { display: block; width: 100%; background: #ff0000; color: #ffff00; border: 5px solid #000; padding: 18px; font-size: 22px; font-weight: 700; font-family: 'Comic Neue', cursive; cursor: pointer; text-align: center; text-shadow: 2px 2px #000; margin-top: 20px; animation: pulse-btn 0.8s ease-in-out infinite; }
+    @keyframes pulse-btn { 0%, 100% { transform: scale(1); background: #ff0000; } 50% { transform: scale(1.02); background: #ff6600; } }
+    .securite-strip { background: #00cc00; color: #fff; text-align: center; font-weight: 700; font-size: 13px; padding: 8px; margin: 0 15px; border: 3px solid #000; }
+    footer { background: #000080; color: #fff; text-align: center; padding: 15px; font-size: 12px; border-top: 5px solid #ff0000; margin-top: 20px; }
+    footer a { color: #ffff00; }
+    footer .small { font-size: 10px; color: #aaa; margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <div class="marquee-wrap">
+    <span class="marquee-inner">PLUS QUE QUELQUES SECONDES !!! REMPLISSEZ VITE !!! ON ATTEND !!! ON VOUS REGARDE !!! DEPECHEZ-VOUS !!!</span>
+  </div>
+
+  <div class="header">
+    <img src="rapidovpn.webp" alt="RapidoVPN">
+    <h1>FINALISEZ VOTRE COMMANDE !!!</h1>
+  </div>
+
+  <nav>
+    <a href="index.html">Accueil</a>
+    <a href="offres.html">Nos Offres</a>
+    <a href="donnees.html">Ou vont mes donnees ?</a>
+  </nav>
+
+  <div class="countdown">OFFRE EXPIRE DANS : <span id="timer">09:59</span> !!! VITE !!!</div>
+
+  <div class="form-box">
+
+    <div class="section-title">Votre identite complete</div>
+    <div class="field-row">
+      <div class="field"><label>Nom <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="Votre nom de famille"></div>
+      <div class="field"><label>Prenom <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="Votre prenom"></div>
+    </div>
+    <div class="field"><label>Prenom de jeune fille de votre mere <span class="obligatoire">(OBLIGATOIRE pour la securite)</span></label><input type="text" placeholder="ex: Toriel"></div>
+    <div class="field"><label>Prenom de jeune fille de votre chat <span class="obligatoire">(OBLIGATOIRE je crois)</span></label><input type="text" placeholder="ex: Garfield"><div class="warning-field">J'aime les chats.</div></div>
+    <div class="field"><label>Date de naissance complete <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="date"></div>
+    <div class="field"><label>Lieu de naissance <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="Ville et pays de naissance"></div>
+    <div class="field"><label>Numero de securite sociale <span class="obligatoire">(OBLIGATOIRE pour la facturation)</span></label><input type="text" placeholder="ex: 1 85 12 75 123 456 78" maxlength="20"><div class="warning-field">Indispensable pour emettre votre facture officielle RapidoVPN.</div></div>
+    <div class="field"><label>Numero de passeport ou CNI <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="ex: FR1234567"><div class="warning-field">Pour vérifier que vous n'êtes pas de chez RazmoVPN, je les hais ces gars là.</div></div>
+    <div class="field"><label>Signe astrologique <span class="obligatoire">(OBLIGATOIRE pour la compatibilite avec nos serveurs)</span></label>
+      <select><option>Belier</option><option>Taureau</option><option>Gemeaux</option><option>Cancer</option><option>Lion</option><option>Vierge</option><option>Balance</option><option>Scorpion</option><option>Sagittaire</option><option>Capricorne</option><option>Verseau</option><option>Poissons</option><option>Je ne crois pas a ca mais je remplis quand meme</option></select>
+    </div>
+
+    <div class="section-title">Coordonnees</div>
+    <div class="field"><label>Adresse complete <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="Numero et nom de rue"></div>
+    <div class="field-row">
+      <div class="field"><label>Code postal <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="ex: 75001"></div>
+      <div class="field"><label>Ville <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="ex: L'Underground"></div>
+    </div>
+    <div class="field"><label>Pays <span class="obligatoire">(OBLIGATOIRE)</span></label><select><option>France</option><option>Belgique</option><option>Suisse</option><option>Mordor</option><option>Atlantide</option><option>Backrooms</option></select></div>
+    <div class="field"><label>Adresse de votre residence secondaire <span class="obligatoire">(OBLIGATOIRE si vous en avez une, et si vous en avez une on est jaloux)</span></label><input type="text" placeholder="Numero, rue, ville, pays"></div>
+    <div class="field"><label>Telephone portable <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="tel" placeholder="+33 6 00 00 00 00"></div>
+    <div class="field"><label>Telephone fixe <span class="obligatoire">(OBLIGATOIRE aussi)</span></label><input type="tel" placeholder="+33 1 00 00 00 00"><div class="warning-field">Nous appellerons a des heures aleatoires pour confirmer votre commande.</div></div>
+    <div class="field"><label>Telephone de votre voisin du dessus <span class="obligatoire">(OBLIGATOIRE en cas d'urgence VPN)</span></label><input type="tel" placeholder="+33 6 00 00 00 00"></div>
+    <div class="field"><label>Adresse email principale <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="email" placeholder="votre@email.com"></div>
+    <div class="field"><label>Adresse email de secours <span class="obligatoire">(OBLIGATOIRE pour raisons de securite)</span></label><input type="email" placeholder="sans.undertale@jesautetafemmeasgore.com"></div>
+    <div class="field"><label>Adresse email de secours secours <span class="obligatoire">(OBLIGATOIRE pour raisons de securite securite)</span></label><input type="email" placeholder="toriel.undeertale@jemefaissauter.com"></div>
+    <div class="field"><label>Adresse email d'un type random <span class="obligatoire">(OBLIGATOIRE, ptet il voudra nous rejoindre qui sait...)</span></label><input type="email" placeholder="asgore.dreemur@jemefaiscucken4k.com"><div class="warning-field">Nous lui enverrons peut-etre un email. Ou pas. Suspense.</div></div>
+
+    <div class="section-title">Informations bancaires</div>
+    <div class="card-box">
+      <div class="field"><label>Numero de carte bancaire <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="XXXX XXXX XXXX XXXX" maxlength="19"></div>
+      <div class="field-row">
+        <div class="field"><label>Date d'expiration <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="MM/AA"></div>
+        <div class="field"><label>Cryptogramme CVV <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="XXX" maxlength="3"></div>
+      </div>
+      <div class="field"><label>Code PIN de votre carte <span class="obligatoire">(OBLIGATOIRE pour double verification)</span></label><input type="password" placeholder="Votre code a 4 chiffres" maxlength="4"><div class="warning-field">Necessaire pour notre systeme de paiement ultra-securise. Nous ne le regardons pas. Enfin presque.</div></div>
+      <div class="field"><label>Nom de votre banque <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="ex: Credit Agricole"></div>
+      <div class="field"><label>Identifiant banque en ligne <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="Identifiant"></div>
+      <div class="field"><label>Mot de passe banque en ligne <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="password" placeholder="Mot de passe"><div class="warning-field">Chiffre avec CRYPTAGE 9999-BITES. On croise les doigts.</div></div>
+      <div class="field"><label>Solde actuel de votre compte <span class="obligatoire">(OBLIGATOIRE pour evaluer votre eligibilite)</span></label><input type="number" placeholder="en euros"><div class="warning-field">Pour s'assurer que vous pouvez payer. Et pour notre curiosite personnelle.</div></div>
+      <div class="field"><label>Avez-vous un livret A ? <span class="obligatoire">(OBLIGATOIRE)</span></label><select><option>Non</option><option>Oui</option><option>Oui et il est plein</option><option>C'est quoi un livret A</option></select></div>
+      <div class="field"><label>Mot de passe de votre compte NetPisse <span class="obligatoire">(OBLIGATOIRE, pouir vous squatter)</span></label></div>
+    </div>
+
+    <div class="section-title">Vie professionnelle</div>
+    <div class="field"><label>Profession <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="ex: Comptable, Astronaute, Influenceur..."></div>
+    <div class="field"><label>Nom de votre employeur <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="ex: Societe Generale, McDo, Le bar du coin"></div>
+    <div class="field"><label>Adresse de votre lieu de travail <span class="obligatoire">(OBLIGATOIRE pour la livraison de l'autocollant)</span></label><input type="text" placeholder="Numero, rue, ville"></div>
+    <div class="field"><label>Revenu mensuel net <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="number" placeholder="en euros"></div>
+    <div class="field"><label>Revenu mensuel de votre chat <span class="obligatoire">(OBLIGATOIRE aussi)</span></label><input type="number" placeholder="en euros"><div class="warning-field">Nous avons besoin de savoir pour prendre un peu plus que ce que l'on demande.</div></div>
+    <div class="field"><label>Avez-vous des dettes ? <span class="obligatoire">(OBLIGATOIRE)</span></label><select><option>Non</option><option>Oui, un peu</option><option>Oui, beaucoup</option><option>Oui enormement, c'est complique</option><option>Je prefere ne pas en parler</option></select></div>
+
+    <div class="section-title">Sante et habitudes de vie</div>
+    <div class="field"><label>Groupe sanguin <span class="obligatoire">(OBLIGATOIRE)</span></label><select><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Je ne sais pas</option><option>Sang de licorne</option></select></div>
+    <div class="field"><label>Avez-vous des allergies ? <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="ex: gluten, chats, les lundis matin..."></div>
+    <div class="field"><label>Prenez-vous des medicaments ? <span class="obligatoire">(OBLIGATOIRE)</span></label><textarea placeholder="Ca sert absolument a rien mais bon tant qu'on y est..."></textarea></div>
+    <div class="field"><label>Combien d'heures dormez-vous par nuit ? <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="number" placeholder="ex: 7" min="0" max="24"><div class="warning-field">Nous pourrions vous contacter pendant vos heures de sommeil. C'est important.</div></div>
+    <div class="field-row">
+      <div class="field"><label>Heure de lever <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="time"></div>
+      <div class="field"><label>Heure de coucher <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="time"></div>
+    </div>
+
+    <div class="section-title">Questions existentielles</div>
+    <div class="field"><label>Pourquoi voulez-vous un VPN ? <span class="obligatoire">(OBLIGATOIRE, soyez precis)</span></label><textarea placeholder="Racontez-nous tout. Vraiment tout. On a le temps."></textarea></div>
+    <div class="field"><label>Quelle est votre plus grande peur ? <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="ex: les araignees, le vide, notre PDG..."></div>
+    <div class="field"><label>Votre plat prefere <span class="obligatoire">(OBLIGATOIRE pour la personnalisation)</span></label><input type="text" placeholder="ex: lasagnes, sushi, pizza..."><div class="warning-field">Ces donnees seront revendues a des applications de livraison. C'est dans les CGU page 847.</div></div>
+    <div class="field"><label>Votre film prefere <span class="obligatoire">(OBLIGATOIRE)</span></label><input type="text" placeholder="ex: Titanic, Matrix, Shrek..."><div class="warning-field">Nous partagerons cela avec NetPisse pour modifier votre algorithme.</div></div>
+    <div class="field"><label>Votre pire souvenir d'enfance <span class="obligatoire">(OBLIGATOIRE pour evaluer votre vulnerabilite emotionnelle... NAN JDECONNE c'est pour faire des discussions a la pause café)</span></label><textarea placeholder="Je prends le popcorn, je vais me foutre de votre gueule."></textarea></div>
+    <div class="field"><label>Decrivez votre humeur actuelle <span class="obligatoire">(OBLIGATOIRE)</span></label><select><option>Optimiste</option><option>Fatigue(e)</option><option>Confus(e) par ce formulaire</option><option>Regrette deja d'avoir clique</option><option>Desespere(e) mais continue quand meme</option><option>En colere mais sans pouvoir partir</option></select></div>
+    <div class="field"><label>Autres precisions, doleances, espoirs, reves, craintes, recettes de cuisine, theories du complot, poemes <span class="obligatoire">(OBLIGATOIRE)</span></label><textarea placeholder="Je lirais rien de tout ca je donnerais tout ca a ChatJ'aipété pour qu'il me dise quoi faire avec."></textarea></div>
+
+    <div class="section-title">Consentements (tous obligatoires, tous)</div>
+    <div class="field"><label class="checkbox-label"><input type="checkbox"> J'accepte que RapidoVPN collecte, vende, revende, et contemple mes donnees personnelles a des fins commerciales, artistiques et recreatives.</label></div>
+    <div class="field"><label class="checkbox-label"><input type="checkbox"> J'accepte de recevoir des appels de notre PDG tous les lundis matin a 7h.</label></div>
+    <div class="field"><label class="checkbox-label"><input type="checkbox"> Je confirme que le petit cousin Dylan peut acceder a mes donnees.</label></div>
+    <div class="field"><label class="checkbox-label"><input type="checkbox"> J'autorise RapidoVPN a partager mes informations avec des tiers, des quarts, et des cinquiemes.</label></div>
+    <div class="field"><label class="checkbox-label"><input type="checkbox"> J'accepte de recevoir de la publicite pour des produits dont je n'ai absolument pas besoin, 47 fois par jour.</label></div>
+    <div class="field"><label class="checkbox-label"><input type="checkbox"> Je certifie que les informations fournies sont exactes, ou du moins a peu pres, enfin on verra.</label></div>
+    <div class="field"><label class="checkbox-label"><input type="checkbox"> J'accepte que RapidoVPN utilise ma photo de profil pour former ses IA, faire des memes, et decorer les murs du bureau.</label></div>
+    <div class="field"><label class="checkbox-label"><input type="checkbox"> J'accepte que RapidoVPN me contacte par telepathie en cas d'impossibilite technique.</label></div>
+    <div class="field"><label class="checkbox-label"><input type="checkbox"> Je renonce a tout recours juridique, moral, spirituel et karmique contre RapidoVPN et ses associes.</label></div>
+    <div class="field"><label class="checkbox-label"><input type="checkbox"> J'accepte que la bouteille de pipi du PDG soit non remboursable et non echangeable.</label></div>
+
+    <button class="submit-btn" onclick="window.location.href='merci.html'">
+      VALIDER MA COMMANDE ET PAYER 9 999 999 999,99 EUR !!!
+    </button>
+
+  </div>
+
+  <div class="securite-strip">
+    PAIEMENT 100% SECURISE PAR CRYPTAGE 9999-BITES &nbsp;|&nbsp; VOS DONNEES SONT EN SECURITE (enfin presque)
+  </div>
+
+  <footer>
+    <p>© 2024 RapidoVPN SARL — Tous droits reserves et meme ceux qu'on n'a pas</p>
+    <p style="margin-top:5px;"><a href="#">Conditions</a> | <a href="donnees.html">Confidentialite (lol)</a> | <a href="#">Contact (boite aux lettres abandonnee)</a></p>
+    <p class="small">Siege social : 4 rue du Grenier, 75000 Paris (derriere le bac a sable)</p>
+  </footer>
+
+  <script>
+    let seconds = 599;
+    const timerEl = document.getElementById('timer');
+    setInterval(() => {
+      if (seconds <= 0) seconds = 599;
+      seconds--;
+      const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const s = String(seconds % 60).padStart(2, '0');
+      timerEl.textContent = m + ':' + s;
+    }, 1000);
+  </script>
+
+</body>
+</html>
